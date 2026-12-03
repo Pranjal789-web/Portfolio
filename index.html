@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranjal Gupta | Developer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+
+/* Clickable project cards */
+
+.project {
+    display: block;
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.project-link {
+    margin-top: 18px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.project:hover .project-link {
+    letter-spacing: 1px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d19;
+    --card: #111a2d;
+    --text: #f5f7ff;
+    --muted: #9ba8bf;
+    --accent: #145b67;
+    --purple: #8b5cf6;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: var(--accent);
+    filter: blur(180px);
+    opacity: 0.12;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: 0.13;
+    bottom: -150px;
+    right: -100px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+nav {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,25,0.88);
+    backdrop-filter: blur(15px);
+    padding: 0 6%;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid rgba(0,217,255,.3);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    background: rgba(0,217,255,.06);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 25px 0 32px;
+    max-width: 580px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.primary {
+    color: #07101c;
+    background: linear-gradient(90deg, var(--accent), #60efff);
+}
+
+.secondary {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,217,255,.2);
+}
+
+.hero-visual {
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(0,217,255,.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 105px;
+    background: linear-gradient(145deg,#12243b,#17102f);
+    box-shadow: 0 0 60px rgba(0,217,255,.16);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* SECTIONS */
+
+section {
+    padding: 95px 0;
+}
+
+.section-title {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 50px;
+}
+
+/* ABOUT */
+
+.about-card {
+    background: rgba(17,26,45,.8);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: 35px;
+    border-radius: 18px;
+    line-height: 1.9;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.about-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 20px;
+}
+
+.skill {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,217,255,.08);
+}
+
+.skill h3 {
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.skill p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
+}
+
+.project {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.07);
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+}
+
+.project-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.project h3 {
+    margin-bottom: 13px;
+    font-size: 21px;
+}
+
+.project p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.project .tech {
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: linear-gradient(135deg,#101e35,#19132e);
+    border: 1px solid rgba(0,217,255,.2);
+    border-radius: 20px;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+.contact-box a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+    .hero {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        padding: 70px 0;
+    }
+
+    .hero-visual {
+        width: 200px;
+        height: 200px;
+        font-size: 75px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #10192b;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">PG<span>.</span></div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="container">
+
+<!-- HERO SECTION -->
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">⚡ Aspiring Software Engineer</div>
+
+        <h1>
+            Hello, I'm <br>
+            <span>Pranjal Gupta</span>
+        </h1>
+
+        <p>
+            I am a passionate developer who loves building
+            creative digital experiences, exploring new
+            technologies and turning innovative ideas into reality.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">Explore Projects ↗</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">💻</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="section-subtitle">A little introduction</p>
+
+    <div class="about-card">
+        I am Pranjal Gupta, an aspiring Software Engineer
+        interested in programming, web development and artificial
+        intelligence.
+
+        <br><br>
+
+        I enjoy solving problems, learning new technologies
+        and developing projects that can make everyday life easier.
+
+        <br><br>
+
+        My goal is to become a skilled software engineer and
+        build meaningful technology solutions.
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <p class="section-subtitle">Technologies I work with</p>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>HTML</h3>
+            <p>Web Structure</p>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <p>Web Designing</p>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <p>Frontend Development</p>
+        </div>
+
+        <div class="skill">
+            <h3>Python</h3>
+            <p>Programming</p>
+        </div>
+
+
+        <div class="skill">
+            <h3>MySQL</h3>
+            <p>Database Management</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="section-subtitle">Click on a project to explore it</p>
+
+    <div class="projects-grid">
+
+        <a href="https://natureflex-1.onrender.com/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project">
+
+            <div class="project-icon">🌱</div>
+            <h3>NatureFlex</h3>
+            <p>A walk-and-earn platform that encourages users
+               to stay active and earn virtual rewards.</p>
+            <div class="tech">HTML • CSS • JavaScript • Flask • MySQL</div>
+            <p class="project-link">Visit Project ↗</p>
+        </a>
+
+        <a href="https://weather-app11-omega.vercel.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project">
+
+            <div class="project-icon">🌤️</div>
+            <h3>Weather App</h3>
+            <p>A weather application providing real-time
+               weather updates and forecasts.</p>
+            <div class="tech">HTML • CSS • JavaScript • API</div>
+            <p class="project-link">Visit Project ↗</p>
+        </a>
+
+        <a href="https://expense-tracker-three-eta-10.vercel.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project">
+
+            <div class="project-icon">💰</div>
+            <h3>Expense Tracker</h3>
+            <p>A simple application to record expenses
+               and manage spending.</p>
+            <div class="tech">HTML • CSS • JavaScript</div>
+            <p class="project-link">Visit Project ↗</p>
+        </a>
+
+        <a href="https://world-clock-alpha-ten.vercel.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="project">
+
+            <div class="project-icon">⏰</div>
+            <h3>World Clock</h3>
+            <p>A web application displaying current time
+               across different cities.</p>
+            <div class="tech">HTML • CSS • JavaScript</div>
+            <p class="project-link">Visit Project ↗</p>
+        </a>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="section-subtitle">Let's connect and build something amazing</p>
+
+    <div class="contact-box">
+        <h2>Have an idea or project?</h2>
+
+        <p>
+            I am always interested in learning, collaborating
+            and exploring new opportunities.
+        </p>
+
+        <a class="btn primary"
+           href="mailto:yourmail@example.com">
+           Send Me an Email ↗
+        </a>
+
+        <p>
+            GitHub: <a href="https://github.com/Pranjal789-web"
+            target="_blank">Visit My GitHub</a>
+        </p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    © 2026 Pranjal Gupta 
+</footer>
+
+
+<script>
+
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(
+    "section, .project, .skill, .about-card"
+).forEach(element => {
+    element.style.opacity = "0";
+    element.style.transform = "translateY(25px)";
+    element.style.transition = "all .7s ease";
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
